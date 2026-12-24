@@ -1,0 +1,5 @@
+@import "tailwindcss";
+body{background:#f4faf6;color:#182230;font-family:Inter,system-ui,sans-serif}
+input:not([type=checkbox]),select,textarea{display:block;width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:10px;background:#fff;margin:4px 0 12px}
+button{background:#0f7a57;color:#fff;border-radius:8px;padding:10px 16px;font-weight:600;margin-right:8px}
+section{background:#fff;border-radius:12px;padding:16px;margin:16px 0;box-shadow:0 1px 4px #07563f1f}

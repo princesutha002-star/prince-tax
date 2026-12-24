@@ -1,0 +1,12 @@
+import assert from "node:assert";
+import {readFileSync} from "node:fs";
+import {calculate,type Rules} from "./tax.ts";
+const sql=readFileSync(new URL("../db/migrations/001_init.sql",import.meta.url),"utf8");
+const r:Rules=JSON.parse(sql.slice(sql.indexOf("'{")+1,sql.lastIndexOf("}')")+1));
+const t=(salary:number,k:"new"|"old",c80=0)=>calculate(r,{salary,other:0,c80},k).total;
+assert.equal(t(1275000,"new"),0);
+assert.equal(t(1285000,"new"),10400);
+assert.equal(t(1000000,"old",200000),75400);
+assert.equal(t(550000,"old"),0);
+assert.throws(()=>t(6000000,"new"));
+console.log("5 tax tests passed");
